@@ -51,6 +51,16 @@ their min). After that, `update_ha.sh` keeps the YAML in sync and reloads on eve
 deploy — but does **not** re-seed, so your tuned values persist via `restore_state`.
 Re-running the setup script re-seeds (overwriting tuned values).
 
+## Alerts (`pyscript/alerts.py`)
+
+Push notifications to the HA companion app on the iPhone (`notify.mobile_app_assens_iphone_2026`);
+they arrive away from home too, through HA's push relay.
+
+| Alert | Fires when |
+|---|---|
+| CO2 living room | `sensor.meter_61e8_carbon_dioxide` above 850 ppm for 5 minutes (once per crossing) |
+| Water leak | `binary_sensor.leak_detector_emma_water_leak` turns on: **critical** alert, sounds through silent mode (allow Critical Alerts for the HA app in iOS settings) |
+
 ### Manual deploy (fallback, in HA web terminal as root)
 
 ```bash
